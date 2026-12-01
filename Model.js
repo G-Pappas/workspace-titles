@@ -11,8 +11,11 @@ var defaults = {
   autoFromWindows: true,// no custom title: name it after the focused window
   defaultText: "Workspace {n}",  // used when there is nothing to name it after
   pauseOnHover: true,   // keep it open while the pointer is over it
-  topOffset: 8          // gap below the bar, in pixels
+  position: "top",      // where the popup sits: "top", "bottom", "left", "right"
+  topOffset: 8          // gap from the bar / screen edge, in pixels
 }
+
+var POSITIONS = ["top", "bottom", "left", "right"]
 
 function clamp(value, lo, hi, fallback) {
   var n = Number(value)
@@ -30,6 +33,7 @@ function resolveSettings(raw) {
   out.defaultText = typeof r.defaultText === "string" && r.defaultText.trim() !== ""
     ? r.defaultText : defaults.defaultText
   out.pauseOnHover = r.pauseOnHover === undefined ? defaults.pauseOnHover : r.pauseOnHover === true
+  out.position = POSITIONS.indexOf(r.position) >= 0 ? r.position : defaults.position
   out.topOffset = clamp(r.topOffset, 0, 200, defaults.topOffset)
   return out
 }

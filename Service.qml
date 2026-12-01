@@ -8,7 +8,7 @@ import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
-// Shows a small card under the bar clock each time the focused workspace
+// Shows a small card (top, bottom, left or right, per the position setting) each time the focused workspace
 // changes: its number and title, with rename and close buttons. It closes by
 // itself after the configured seconds (not while hovered or being edited).
 // Settings and titles live in files so the bar widget can share them:
@@ -220,8 +220,20 @@ Item {
     id: win
     visible: root.opened && !!root.targetScreen
     screen: root.targetScreen
-    anchors { top: true }
-    margins { top: root.cfg.topOffset }
+    // Top sits under the bar clock; the other sides hug that screen edge
+    // (left and right are centred vertically, top and bottom horizontally).
+    anchors {
+      top: root.cfg.position === "top"
+      bottom: root.cfg.position === "bottom"
+      left: root.cfg.position === "left"
+      right: root.cfg.position === "right"
+    }
+    margins {
+      top: root.cfg.position === "top" ? root.cfg.topOffset : 0
+      bottom: root.cfg.position === "bottom" ? root.cfg.topOffset : 0
+      left: root.cfg.position === "left" ? root.cfg.topOffset : 0
+      right: root.cfg.position === "right" ? root.cfg.topOffset : 0
+    }
     implicitWidth: card.width
     implicitHeight: card.height
     color: "transparent"

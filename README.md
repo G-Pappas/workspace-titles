@@ -19,7 +19,8 @@ Saved in `~/.config/omarchy/extensions/ws-title.json`:
 | Name new workspaces after their window | on | off: use the default text |
 | Default text | `Workspace {n}` | `{n}` is the workspace number |
 | Keep open while hovered | on | |
-| Gap below the bar | 8 px | |
+| Position | Top | `Top` (under the bar clock), `Bottom`, `Left` or `Right` (centred on that edge) |
+| Gap below the bar / from the edge | 8 px | |
 
 Titles are in `~/.local/state/ws-titles.json`.
 

@@ -273,8 +273,25 @@ Panel {
             onClicked: root.apply({ pauseOnHover: !root.cfg.pauseOnHover })
           }
 
+          Text {
+            text: "Position"
+            color: root.dim
+            font.family: root.fontFamily
+            font.pixelSize: Style.font.bodySmall
+          }
+          ButtonGroup {
+            options: [
+              { value: "top", label: "Top" },
+              { value: "bottom", label: "Bottom" },
+              { value: "left", label: "Left" },
+              { value: "right", label: "Right" }
+            ]
+            value: root.cfg.position
+            onChanged: function(v) { root.apply({ position: v }) }
+          }
+
           NumberField {
-            label: "Gap below the bar (px)"
+            label: root.cfg.position === "top" ? "Gap below the bar (px)" : "Gap from the screen edge (px)"
             value: root.cfg.topOffset
             from: 0
             to: 200
